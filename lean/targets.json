@@ -24,6 +24,30 @@
           "value": "这一计算确定完全幂覆盖全体整数所需的差集迭代次数。每次迭代使相减两侧允许的幂项数各翻一倍。"
         }
       },
+      "review": {
+        "boundary_cases": "Stage zero is the original power set and omits −1. Positive stage 1 uses one term per side. The first known lengths are 1 and 2 for k=1 and k=2. The rule's output at k=0 is unrestricted.",
+        "correspondence": {
+          "conclusion": "Give a computable rule returning the first stabilization index for each positive k.",
+          "correspondence": "Differences are nested by subtraction of zero. The positive-stage union is a subgroup containing 1 and therefore equals ℤ. The positive-stage sum representation doubles its term count on each iteration as in Section 1.1. The returned positive depth covers ℤ and the predecessor misses an integer, which characterizes the least stabilization index.",
+          "definitions": "Section 1 starts the iterates from the input set. Each successor takes pairwise differences, and the infinite difference length is the least nonnegative index at which two consecutive stages coincide. Lemma 3.23 defines A(k) using nonnegative bases.",
+          "hypotheses": "Use the additive group ℤ, a positive natural exponent k and all nonnegative integer bases.",
+          "reviewer": "site-review--7_d0MlzPRsst82ltuVXYEwpPDKhc96vtitkjPtsRJg",
+          "scope": "The first clause of 3.24(i) concerns the length of A(k). The other clauses concern upper subindices, lower subindices and index stability. Parts (ii) and (iii) use fixed-base powers, and 3.22 concerns square tails.",
+          "source_statement": "Mohammad Hadi Hooshmand, Subindices and subfactors of infinite groups and numbers, arXiv:2604.08724v1 (9 April 2026), DOI 10.48550/arXiv.2604.08724, Section 3.1, p. 23, Problem 3.24(i), infinite difference length clause."
+        },
+        "dependencies": "Uses Mathlib for finite sums, sets, integer powers and Computable. The source definitions, equation (3) and Lemma 3.23(a) justify the formulation. The independent local compilation verifies the stage correspondence and the stated partial results.",
+        "domains": "Natural exponents k constrained by k>0, natural bases including zero, natural stage indices and integer values and differences.",
+        "evidence": {
+          "audit_sha256": "d1f72e04f7065ce86aafa0e7893af32e60a237623faa54b271bad90028dd9cf4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9894996545c1b78f6c1260c2c4a46cc1058dcdaf600369c58309ae3fac9d2012"
+        },
+        "nonvacuity": "The positive union contains 1 and is closed under subtraction, giving all integers. Waring's theorem supplies a finite covering stage for every positive k. The preceding-stage condition makes the output exact.",
+        "preparer": "site-publication-715b6b532142065ce8115508bfe5a1bbdc6e2e81",
+        "reviewer": "site-review--7_d0MlzPRsst82ltuVXYEwpPDKhc96vtitkjPtsRJg",
+        "source_sha256": "8a567590f4d8f10fadf003288513395abf4882a4d067d1fb8b6fc264606dd63e",
+        "target_digest": "013ea7859cad4dc64c4b9f00dedf2d7266f2b5adee90f3fed0c126ea26ebf7cd"
+      },
       "source": {
         "authors": [
           "Mohammad Hadi Hooshmand"
@@ -34,7 +58,7 @@
         "revision": "715b6b532142065ce8115508bfe5a1bbdc6e2e81",
         "sha256": "8a567590f4d8f10fadf003288513395abf4882a4d067d1fb8b6fc264606dd63e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "013ea7859cad4dc64c4b9f00dedf2d7266f2b5adee90f3fed0c126ea26ebf7cd"
     }
   }
