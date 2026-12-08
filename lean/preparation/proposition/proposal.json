@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A(k)=\\{m^k:m\\in\\mathbb Z_{\\ge 0}\\}",
+      "id": "power-set",
+      "lean_fragment": "Set.range (fun a : ℕ => (a : ℤ) ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "z=\\sum_{i=1}^{2^{j-1}}a_i^k-\\sum_{i=1}^{2^{j-1}}b_i^k,",
+      "id": "dyadic-iterate",
+      "lean_fragment": "| n + 1 => HooshmandBalancedPowerSums k (2 ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$L(k)\\ge 1$",
+      "id": "positive-length",
+      "lean_fragment": "0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer belongs to",
+      "id": "coverage",
+      "lean_fragment": "(∀ z : ℤ, z ∈ HooshmandDyadicPowerSums k n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "some integer lies outside",
+      "id": "minimality",
+      "lean_fragment": "∃ z : ℤ, z ∉ HooshmandDyadicPowerSums k (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a rule that computes the exact length",
+      "id": "uniform-computation",
+      "lean_fragment": "∃ length : ℕ → ℕ, Computable length ∧\n    ∀ k : ℕ, 0 < k → HooshmandExactPowerLength k (length k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-715b6b532142065ce8115508bfe5a1bbdc6e2e81",
+  "reading": {
+    "en": {
+      "contribution": "A calculation must give an exact length at each positive exponent. The verification gives full integer coverage at the returned stage and an integer missing one stage earlier.",
+      "credit": "Mohammad Hadi Hooshmand posed the calculation in arXiv:2604.08724v1, Section 3.1, p. 23, Problem 3.24(i). Section 1.1, equation (3), gives the diameter criterion. Lemma 3.23(a) gives finiteness via Waring's theorem and the values for k=1 and k=2.",
+      "motivation": "The question asks how many iterated set differences are needed before the nonnegative-base kth powers cover every integer.",
+      "statement": "Fix a positive integer $k$ and work in the additive group of integers. Define the set of perfect $k$th powers and its iterated differences by\n$$\nA(k)=\\{m^k:m\\in\\mathbb Z_{\\ge 0}\\},\\qquad\nD_0(k)=A(k),\\qquad D_{j+1}(k)=\\{a-b:a,b\\in D_j(k)\\}.\n$$\nThe infinite difference length is the least nonnegative index $j$ with $D_j(k)=D_{j+1}(k)$. It is finite for these sets. Since $0,1\\in A(k)$, the union of the positive iterates is $\\mathbb Z$.\n\nGive a rule that computes the exact length $L(k)$ for every positive integer $k$. To verify its output, show that $L(k)\\ge 1$, that every integer belongs to $D_{L(k)}(k)$, and that some integer lies outside $D_{L(k)-1}(k)$. For $j\\ge 1$, membership in $D_j(k)$ means that there is a representation\n$$\nz=\\sum_{i=1}^{2^{j-1}}a_i^k-\\sum_{i=1}^{2^{j-1}}b_i^k,\n\\qquad a_i,b_i\\in\\mathbb Z_{\\ge 0}.\n$$\nZero bases are allowed. The source gives $L(1)=1$ and $L(2)=2$.",
+      "title": "Hooshmand’s Problem 3.24(i) on the infinite difference length of perfect powers"
+    },
+    "zh": {
+      "contribution": "计算规则要给出每个正指数的精确长度，并证明输出层覆盖全体整数且前一层遗漏某个整数。",
+      "credit": "Mohammad Hadi Hooshmand 在 arXiv:2604.08724v1 第 3.1 节第 23 页问题 3.24(i) 中提出此计算。第 1.1 节公式 (3) 给出直径判据。引理 3.23(a) 由华林定理得到有限性，并给出 k=1、2 的值。",
+      "motivation": "原题询问从非负整数的 k 次幂出发，迭代多少次差集才能覆盖所有整数。",
+      "statement": "固定正整数 $k$，在整数加法群中定义完全 $k$ 次幂的集合及其各次差集。\n$$\nA(k)=\\{m^k:m\\in\\mathbb Z_{\\ge 0}\\},\\qquad\nD_0(k)=A(k),\\qquad D_{j+1}(k)=\\{a-b:a,b\\in D_j(k)\\}.\n$$\n无穷差长度是满足 $D_j(k)=D_{j+1}(k)$ 的最小非负下标 $j$。这些集合的无穷差长度都是有限的。由于 $0,1\\in A(k)$，所有正次差集的并为 $\\mathbb Z$。\n\n给出一条规则，对每个正整数 $k$ 计算精确长度 $L(k)$。验证输出时，须证明 $L(k)\\ge 1$、每个整数都属于 $D_{L(k)}(k)$，并给出一个不属于 $D_{L(k)-1}(k)$ 的整数。对 $j\\ge 1$，属于 $D_j(k)$ 等价于存在下列表示。\n$$\nz=\\sum_{i=1}^{2^{j-1}}a_i^k-\\sum_{i=1}^{2^{j-1}}b_i^k,\n\\qquad a_i,b_i\\in\\mathbb Z_{\\ge 0}.\n$$\n底数可以为零。原文给出了 $L(1)=1$ 和 $L(2)=2$。",
+      "title": "Hooshmand 问题 3.24(i) 的完全幂无穷差长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-085339-561F-Hooshmand324iPerfectPowersDifferenceLength",
+  "review_scope": {
+    "boundary_cases": "Stage zero is the original power set and omits −1. Positive stage 1 uses one term per side. The first known lengths are 1 and 2 for k=1 and k=2. The rule's output at k=0 is unrestricted.",
+    "correspondence": {
+      "conclusion": "Give a computable rule returning the first stabilization index for each positive k.",
+      "correspondence": "Differences are nested by subtraction of zero. The positive-stage union is a subgroup containing 1 and therefore equals ℤ. The positive-stage sum representation doubles its term count on each iteration as in Section 1.1. The returned positive depth covers ℤ and the predecessor misses an integer, which characterizes the least stabilization index.",
+      "definitions": "Section 1 starts the iterates from the input set. Each successor takes pairwise differences, and the infinite difference length is the least nonnegative index at which two consecutive stages coincide. Lemma 3.23 defines A(k) using nonnegative bases.",
+      "hypotheses": "Use the additive group ℤ, a positive natural exponent k and all nonnegative integer bases.",
+      "reviewer": "site-review--7_d0MlzPRsst82ltuVXYEwpPDKhc96vtitkjPtsRJg",
+      "scope": "The first clause of 3.24(i) concerns the length of A(k). The other clauses concern upper subindices, lower subindices and index stability. Parts (ii) and (iii) use fixed-base powers, and 3.22 concerns square tails.",
+      "source_statement": "Mohammad Hadi Hooshmand, Subindices and subfactors of infinite groups and numbers, arXiv:2604.08724v1 (9 April 2026), DOI 10.48550/arXiv.2604.08724, Section 3.1, p. 23, Problem 3.24(i), infinite difference length clause."
+    },
+    "dependencies": "Uses Mathlib for finite sums, sets, integer powers and Computable. The source definitions, equation (3) and Lemma 3.23(a) justify the formulation. The independent local compilation verifies the stage correspondence and the stated partial results.",
+    "domains": "Natural exponents k constrained by k>0, natural bases including zero, natural stage indices and integer values and differences.",
+    "nonvacuity": "The positive union contains 1 and is closed under subtraction, giving all integers. Waring's theorem supplies a finite covering stage for every positive k. The preceding-stage condition makes the output exact.",
+    "preparer": "site-publication-715b6b532142065ce8115508bfe5a1bbdc6e2e81",
+    "reviewer": "site-review--7_d0MlzPRsst82ltuVXYEwpPDKhc96vtitkjPtsRJg",
+    "source_sha256": "8a567590f4d8f10fadf003288513395abf4882a4d067d1fb8b6fc264606dd63e",
+    "target_digest": "013ea7859cad4dc64c4b9f00dedf2d7266f2b5adee90f3fed0c126ea26ebf7cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Hadi Hooshmand"
+    ],
+    "locator": "arXiv:2604.08724v1, Section 3.1, p. 23, Problem 3.24(i), infinite difference length of A(k).",
+    "path": "README.md",
+    "prior_credit": "Hooshmand posed the exact calculation and gave the diameter formula in equation (3). Lemma 3.23(a) gives a Waring upper bound and determines the lengths for k=1 and k=2.",
+    "revision": "715b6b532142065ce8115508bfe5a1bbdc6e2e81",
+    "sha256": "8a567590f4d8f10fadf003288513395abf4882a4d067d1fb8b6fc264606dd63e"
+  },
+  "source_digest": "8a567590f4d8f10fadf003288513395abf4882a4d067d1fb8b6fc264606dd63e",
+  "sources": {
+    "README.md": {
+      "sha256": "8a567590f4d8f10fadf003288513395abf4882a4d067d1fb8b6fc264606dd63e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef HooshmandPowerSet (k : ℕ) : Set ℤ :=\n  Set.range (fun a : ℕ => (a : ℤ) ^ k)\n\ndef HooshmandBalancedPowerSums (k r : ℕ) : Set ℤ :=\n  {z | ∃ (a b : Fin r → ℕ),\n    (∑ i, (a i : ℤ) ^ k) - (∑ i, (b i : ℤ) ^ k) = z}\n\ndef HooshmandDyadicPowerSums (k : ℕ) : ℕ → Set ℤ\n  | 0 => HooshmandPowerSet k\n  | n + 1 => HooshmandBalancedPowerSums k (2 ^ n)\n\ndef HooshmandExactPowerLength (k n : ℕ) : Prop :=\n  0 < n ∧\n    (∀ z : ℤ, z ∈ HooshmandDyadicPowerSums k n) ∧\n    ∃ z : ℤ, z ∉ HooshmandDyadicPowerSums k (n - 1)\n\n/-- Return the exact length for each positive exponent. -/\ndef wishpool_target_prop : Prop :=\n  ∃ length : ℕ → ℕ, Computable length ∧\n    ∀ k : ℕ, 0 < k → HooshmandExactPowerLength k (length k)\n",
+    "state": "preparing",
+    "target_digest": "013ea7859cad4dc64c4b9f00dedf2d7266f2b5adee90f3fed0c126ea26ebf7cd"
+  },
+  "target_id": "proposition"
+}
