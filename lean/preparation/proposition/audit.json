@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Bases 0 and 1 occur, and odd k still uses only nonnegative bases.",
+      "clause": "power-set",
+      "conclusion": "Lean casts each natural base to ℤ before taking its kth power.",
+      "definitions": "A(k) has exactly the nonnegative-base kth powers, regarded as integers.",
+      "dependencies": "Set.range and the natural-to-integer cast.",
+      "hypotheses": "The exponent is positive throughout the requested calculation.",
+      "nonvacuity": "The power set contains 0 and 1 and omits −1.",
+      "quantifiers": "Fix one positive exponent and range over all natural bases.",
+      "scope_and_credit": "Hooshmand defines A(k) in Lemma 3.23 on p. 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor branch j=n+1 starts at j=1 and preserves the separate stage-zero definition.",
+      "clause": "dyadic-iterate",
+      "conclusion": "The first difference uses one term per side. Subtracting two representations swaps the sides of the second and doubles the count. Conversely, splitting both tuples gives two operands.",
+      "definitions": "Stage zero is the input set. Positive stages contain the differences of two equally long power sums.",
+      "dependencies": "Fin-indexed sums and integer subtraction.",
+      "hypotheses": "The two operand sets coincide at each recursion, so a−b and b−a range over the same set.",
+      "nonvacuity": "At every positive stage both tuples may be zero, and putting 1 on one side gives the integer 1.",
+      "quantifiers": "Every positive depth j uses two tuples indexed by Fin (2^(j−1)).",
+      "scope_and_credit": "Section 1 defines the difference iteration. Section 1.1 gives the power-of-two identity used in equation (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A result of 1 is allowed and compares against stage zero.",
+      "clause": "positive-length",
+      "conclusion": "D₀ omits −1 and D₁ contains it as 0−1, so zero cannot be the first stable stage.",
+      "definitions": "The source counts from zero. The target records positivity for this family.",
+      "dependencies": "Order on natural numbers and the stage-zero power set.",
+      "hypotheses": "All powers in D₀ have nonnegative bases.",
+      "nonvacuity": "The input set contains both 0 and 1.",
+      "quantifiers": "The returned stage index is positive for each positive k.",
+      "scope_and_credit": "Section 1 and Lemma 3.23(a). Hooshmand explicitly gives L(1)=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coverage tests negative integers, zero and positive integers.",
+      "clause": "coverage",
+      "conclusion": "A stable stage equals the positive union. Full integer coverage also implies equality with the next stage.",
+      "definitions": "With zero present, the iterates are nested. Their positive union is closed under differences and contains 1, hence is ℤ.",
+      "dependencies": "Section 1 gives the fixed-stage characterization. Reciprocal inclusion follows from nesting and closure of ℤ under subtraction.",
+      "hypotheses": "The hypothesis k>0 gives 0^k=0 and 1^k=1.",
+      "nonvacuity": "The paper derives eventual coverage from Waring's theorem. The coverage condition applies to the particular returned depth.",
+      "quantifiers": "Coverage is for every integer at the returned stage, with the tuples allowed to depend on z.",
+      "scope_and_credit": "Lemma 3.23(a) gives the finite upper bound. Exact evaluation is posed in 3.24(i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n=1 the predecessor is A(k). For k=2, 2 is omitted by the first difference since squares are 0 or 1 modulo 4.",
+      "clause": "minimality",
+      "conclusion": "Together with coverage this gives precisely the least stable stage.",
+      "definitions": "Since the iterates are nested, failure at the predecessor implies failure at every earlier stage.",
+      "dependencies": "The stage-zero branch, monotonicity by subtraction of zero and equality of the positive union with ℤ.",
+      "hypotheses": "The returned stage is positive, so natural subtraction n−1 is the predecessor.",
+      "nonvacuity": "For k=1, −1 gives the predecessor witness. For k=2, all odd integers are differences of consecutive squares and every even integer is a difference of two odd integers.",
+      "quantifiers": "The predecessor must miss at least one integer, which may depend on k and the returned stage.",
+      "scope_and_credit": "Section 1 defines the least stable stage. Example 1.1 and Lemma 3.23(a) give the square case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value at k=0 is unrestricted. No complexity constraint is imposed.",
+      "clause": "uniform-computation",
+      "conclusion": "Computable expresses the frozen manuscript's reading of Calculate. An exact expression in terms of an unevaluated diameter gives a criterion and leaves the general evaluation to be established.",
+      "definitions": "The exact length predicate enforces coverage and a missing integer at the preceding stage.",
+      "dependencies": "Mathlib Computable and the exact length predicate.",
+      "hypotheses": "Only positive k require mathematical correctness.",
+      "nonvacuity": "Lemma 3.23(a) establishes existence of a finite answer for each positive exponent, with the first two answers known.",
+      "quantifiers": "One total computable rule returns the correct length at each positive exponent.",
+      "scope_and_credit": "This is the first clause of Hooshmand's Problem 3.24(i) in arXiv:2604.08724v1, p. 23.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9894996545c1b78f6c1260c2c4a46cc1058dcdaf600369c58309ae3fac9d2012",
+  "repository": "lean4human/L4H-20261208-085339-561F-Hooshmand324iPerfectPowersDifferenceLength",
+  "reviewer_operation": "site-review--7_d0MlzPRsst82ltuVXYEwpPDKhc96vtitkjPtsRJg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, Chinese publication text and exact Target.lean match the infinite difference length clause of Hooshmand's Problem 3.24(i). They use exactly the power set and consecutive-iterate stabilization of Section 1 and Lemma 3.23. Subtraction of zero makes the iterates nested, and the limit is ℤ because it is an additive subgroup containing 1. The dyadic representation and the coverage and predecessor conditions give an equivalent exact-length test. The rule is uniform in positive k, as requested in the frozen statement. The paper gives finiteness, a Waring upper bound and k=1 and k=2. The general exact calculation remains the open question posed by Hooshmand in this version.",
+  "source_digest": "8a567590f4d8f10fadf003288513395abf4882a4d067d1fb8b6fc264606dd63e",
+  "target_id": "proposition"
+}
